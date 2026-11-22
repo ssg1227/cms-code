@@ -1,6 +1,6 @@
 import { Component, ViewChild, ElementRef } from '@angular/core';
 import * as tf from '@tensorflow/tfjs';
-import * as Long from 'long';
+
 
 @Component({
   selector: 'app-image-resizer',
