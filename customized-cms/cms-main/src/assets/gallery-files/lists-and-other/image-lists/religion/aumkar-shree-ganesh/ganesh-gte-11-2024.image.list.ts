@@ -17,6 +17,16 @@ public allImageList:ImageElement[]  =  [
             themeSummary: '',
 files: [ 
 {
+canvassMaterial:  'other',
+canvassSize:  'soft',
+content:  'soft',
+dateUploaded:  'Sun Dec 06 2026 18:44:40 GMT-0800 (Pacific Standard Time)',
+duplicate:  'true',
+summaryLabel:  `Dec 4-6 26 test for deploy to new machine`,
+fullFileName: `assets/gallery-files/images/special-lists/soft-copies-and-compilations/soft-copies-and-compilations-1/ShreeGaneshTestForNewMac04061226.jpeg`,
+description: `<ul><li> Dec 4-6 26 test for deploy to new machine </li><li> Taking one of my best Ganesh drawings and copying and convert to B&W </li><li> File created Dec 4, upload Dec 6 2026 </li></ul>`,
+},
+{
 canvassMaterial:  'Plain paper',
 canvassSize:  'A4',
 content:  'color-pencil',
