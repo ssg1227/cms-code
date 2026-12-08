@@ -13,6 +13,36 @@ public allImageList:ImageElement[]  =  [
 {
 canvassMaterial:  'other',
 canvassSize:  'soft',
+content:  'black-white',
+dateUploaded:  'Mon Dec 07 2026 16:45:00 GMT-0800 (Pacific Standard Time)',
+catalogDetail: {
+    listFilePath: "gallery-files/lists-and-other/image-lists/special-lists/soft-copies-and-compilations/soft-copies-and-compilations-1.list.ts",
+    locationStatus: 'NOT_APPLICABLE',
+    catalogStatus: 'NOT_APPLICABLE'
+},
+duplicate:  'true',
+summaryLabel:  `Lufthansa in flight A350 Centennial Sep7-Dec7-26`,
+fullFileName: `assets/gallery-files/images/special-lists/soft-copies-and-compilations/soft-copies-and-compilations-1/Lufthansa-A350-Sept8-Dec7-26-Centennial-future.jpeg`,
+description: `<ul><li> Lufthansa in flight A350 Centennial Sep7-Dec7-26 </li><li> I have done multiple flights in 2026 during which I came to know abt Lufthansa's centennial (1926-2026) </li><li> Flying for Ganesh Chaturthi to Mumbai Sept 8 2026, drawn on Munich-Mumbai A380 </li><li> 'Donated' actual drawing to crew </li><li> The bottom is attempt to draw mirrored swans  </li><li> 'Nachsten..' = the next 100 years  </li><li> upload Dec 7 2026 </li></ul>`,
+},
+{
+canvassMaterial:  'Plain paper',
+canvassSize:  '',
+content:  '',
+dateUploaded:  'Mon Dec 07 2026 15:17:03 GMT-0800 (Pacific Standard Time)',
+catalogDetail: {
+    listFilePath: "gallery-files/lists-and-other/image-lists/special-lists/alag-grouping-full-cycle/charcoal-times-other-colors-shines.image.list.ts",
+    locationStatus: 'NOT_CLASSIFIED',
+    catalogStatus: 'NOT_CLASSIFIED'
+},
+duplicate:  'true',
+summaryLabel:  `Dwarkamai Objects Metallic orange Aug 31-Dec 7 2026`,
+fullFileName: `assets/gallery-files/images/special-lists/alag-grouping-full-cycle/shades-and-shines-other-colors-1/BabaDwarkamaiObjects0831120726.jpeg`,
+description: `<ul><li> Dwarkamai Objects Metallic orange Aug 31-Dec 7 2026 </li><li> Baba's Dwarkamai 'accessories' Chillum, Fan, curtains pancharti </li><li> completed Aug 31, upload Dec 7 2026 </li></ul>`,
+},
+{
+canvassMaterial:  'other',
+canvassSize:  'soft',
 content:  'soft',
 dateUploaded:  'Sun Dec 06 2026 18:44:40 GMT-0800 (Pacific Standard Time)',
 duplicate:  'true',

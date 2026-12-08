@@ -20,6 +20,21 @@ public allImageList:ImageElement[]  =  [
 files: [
 {
 canvassMaterial:  'Plain paper',
+canvassSize:  '',
+content:  '',
+dateUploaded:  'Mon Dec 07 2026 15:17:03 GMT-0800 (Pacific Standard Time)',
+catalogDetail: {
+    listFilePath: '/gallery-files/lists-and-other/image-lists/special-lists/alag-grouping-full-cycle/shades-and-shines-other-colors-1.image.list.ts',
+    locationStatus: 'LOCATED',
+    catalogStatus: 'YES'
+},
+duplicate:  'false',
+summaryLabel:  `Dwarkamai Objects Metallic orange Aug 31-Dec 7 2026`,
+fullFileName: `${this.imageRoot}BabaDwarkamaiObjects0831120726.jpeg`,
+description: `<ul><li> Dwarkamai Objects Metallic orange Aug 31-Dec 7 2026 </li><li> Baba's Dwarkamai 'accessories' Chillum, Fan, curtains pancharti </li><li> completed Aug 31, upload Dec 7 2026 </li></ul>`,
+},
+{
+canvassMaterial:  'Plain paper',
 canvassSize:  'A4',
 content:  'color-pencil',
 dateUploaded:  'Thu Jun 25 2026 08:04:48 GMT-0700 (Pacific Daylight Time)',

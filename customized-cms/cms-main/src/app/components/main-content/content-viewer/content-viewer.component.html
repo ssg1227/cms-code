@@ -74,6 +74,15 @@
           <img id="modaldivpic"   *ngIf="imageElement != null" src="{{imageElement.image}}">
           <div  id="modaltext" style="padding:5px;border: 1px solid gray; margin-left:20px;"> 
               <p id="modalDesc" [innerHTML]="imageElement.description"> </p>
+              <div *ngIf="showArtworkCatalog && j === 0"
+                   style="border-top: 1px solid gray; margin-top: 12px; padding: 8px 0;">
+                  <strong>Artwork Cataloging</strong>
+                  <ng-container *ngIf="selectedImage.catalogDetail as catalog; else catalogNotEntered">
+                      <div>Physical original: {{catalogStatusLabel(catalog.locationStatus)}}</div>
+                      <div>Cataloged: {{catalogStatusLabel(catalog.catalogStatus)}}</div>
+                  </ng-container>
+                  <ng-template #catalogNotEntered><div>Not entered</div></ng-template>
+              </div>
         </div>
         </div>
       </div>

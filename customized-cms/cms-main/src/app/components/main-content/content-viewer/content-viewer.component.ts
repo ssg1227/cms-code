@@ -60,6 +60,22 @@ export class ContentViewerComponent {
   return item.id; // or item.name or any unique property
 }
   //..
+  get showArtworkCatalog(): boolean {
+    return localStorage.getItem('userId') === 'shantanu';
+  }
+
+  catalogStatusLabel(status: string | undefined): string {
+    switch (status) {
+      case 'LOCATED': return 'Located';
+      case 'NOT_LOCATED': return 'Not located';
+      case 'YES': return 'Yes';
+      case 'NO': return 'No';
+      case 'NOT_APPLICABLE': return 'Not applicable';
+      case 'NOT_CLASSIFIED': return 'Not classified';
+      default: return 'Not entered';
+    }
+  }
+
   displayDescription(imageELement:any):string // core user type
   {
     //if (this.selectedImageList.imageList != undefined && selectedImage.imageList.length  >= 1)
@@ -281,7 +297,7 @@ export class ContentViewerComponent {
                           // description: stats === ''?finalDescrption: `${finalDescrption}<br/>(<em> ${stats}}</em>)`,
                           cardStyle: cardstyle});
                 }
-                this.imageGroups.push({ imageList:groupImages} );
+                this.imageGroups.push({ imageList:groupImages, catalogDetail: fileData.catalogDetail } );
                 fileData.fullFileName? 
                   this.selectedImageList.push({ 
                     iterativeText: fileData.iterativeText?`${fileData.iterativeText}`:'',
@@ -380,7 +396,7 @@ export class ContentViewerComponent {
                           description: stats === ''?finalDescrption: `${finalDescrption}<br/>(<em> ${stats}}</em>)`,
                           cardStyle: cardstyle});
                 }
-                this.imageGroups.push({ imageList:groupImages} );
+                this.imageGroups.push({ imageList:groupImages, catalogDetail: fileData.catalogDetail } );
                 fileData.fullFileName? 
                   this.selectedImageList.push({ 
                     iterativeText: fileData.iterativeText?`${fileData.iterativeText}`:'',
