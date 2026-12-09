@@ -14,6 +14,36 @@ public allImageList:ImageElement[]  =  [
              themeSummary: `Some theme sketches with components, some as-yet 'one-off' or uncategorized sketches'`,
              files: [
 {
+catalogDetail: {
+    listFilePath: "gallery-files/lists-and-other/image-lists/themes-misc.list.ts",
+    locationStatus: 'NOT_LOCATED',
+    catalogStatus: 'NOT_APPLICABLE'
+},
+canvassMaterial:  'Plain paper',
+canvassSize:  'A4',
+content:  '',
+dateUploaded:  'Wed Dec 09 2026 08:05:47 GMT-0800 (Pacific Standard Time)',
+duplicate:  'false',
+summaryLabel:  `Mumbai Theme Wadapav (with Bhaji Pav) and Cutting Chai - 09/18-12/08/2026`,
+fullFileName: `${this.imageRoot}WadaBhajiPavCuttingChai0918-081226.jpeg`,
+description: `<ul><li> Mumbai Theme Wadapav (with Bhaji Pav) and Cutting Chai - 09/18-12/08/2026 </li><li> Typical Mumbaiyya - Wada Pav and Cutting Chai classic (Bhaji Pav added.. a favorite of mine) </li><li> Completed Sept 18, upload Dec 9 2026 </li></ul>`,
+},
+{
+catalogDetail: {
+    listFilePath: "gallery-files/lists-and-other/image-lists/themes-misc.list.ts",
+    locationStatus: 'NOT_LOCATED',
+    catalogStatus: 'NOT_APPLICABLE'
+},
+canvassMaterial:  'Plain paper',
+canvassSize:  'A4',
+content:  '',
+dateUploaded:  'Tue Dec 08 2026 15:03:23 GMT-0800 (Pacific Standard Time)',
+duplicate:  'false',
+summaryLabel:  `Bharat 80th Independence Day 2026 theme`,
+fullFileName: `${this.imageRoot}BharatIndependenceDay2026.jpeg`,
+description: `<ul><li> Bharat 80th Independence Day 2026 theme </li><li> Theme of an vibrant and on-the-move Bharat passing the 80th anniversary milestone </li><li> Completed Aug 15 2026, upload Dec 8 2026 </li></ul>`,
+},
+{
 canvassMaterial:  'other',
 canvassSize:  'soft',
 content:  'soft',

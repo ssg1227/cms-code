@@ -11,6 +11,16 @@ public allImageList:ImageElement[]  =  [
         `Lord Ganesh, remover of Obstacles. Vigneshwar, Aumkar, Gamapati, Vignahartha - Compilation of sketches Q1 2024 onward. *INCLUDING WATER COLOR SKETCHES`,
         files: [ 
 {
+canvassMaterial:  'Plain paper',
+canvassSize:  'A4',
+content:  '',
+dateUploaded:  'Tue Dec 08 2026 15:03:23 GMT-0800 (Pacific Standard Time)',
+duplicate:  'true',
+summaryLabel:  `Bharat 80th Independence Day 2026 theme`,
+fullFileName: `assets/gallery-files/images/themes-misc/BharatIndependenceDay2026.jpeg`,
+description: `<ul><li> Bharat 80th Independence Day 2026 theme </li><li> Theme of an vibrant and on-the-move Bharat passing the 80th anniversary milestone </li><li> Completed Aug 15 2026, upload Dec 8 2026 </li></ul>`,
+},
+{
 canvassMaterial:  'other',
 canvassSize:  'soft',
 content:  'black-white',
