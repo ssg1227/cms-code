@@ -63,6 +63,15 @@
                         <app-set-list-folder (configFileFound)="jsonFileToUpdate($event)"></app-set-list-folder>
                     -->
                         <app-lists-folders  (configFileFound)="jsonFileToUpdate($event)"></app-lists-folders>
+                        <div *ngIf="jsonListingFile && jsonListing.length && !isDuplicateArtwork">
+                            <label for="catalogOption">Artwork Cataloging Status</label>
+                            <select id="catalogOption" [(ngModel)]="catalogOption">
+                                <option *ngFor="let option of catalogOptions; let i = index" [ngValue]="i">{{option.label}}</option>
+                                <option [ngValue]="'spread'">Use common catalog detail (ellipsis)</option>
+                            </select>
+                            <p *ngIf="catalogOption === 'spread'">Use only when the selected list declares this.catalogDetail. Automatic look-ahead is pending.</p>
+                            <pre>{{catalogPreview.join('\n')}}</pre>
+                        </div>
                         </div>
                 
                 </ng-container>

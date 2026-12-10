@@ -4,7 +4,14 @@ interface NameValueNotes {
     notes:string;
 }
 
+export interface CatalogDetail {
+    listFilePath?: string;
+    locationStatus?: 'LOCATED' | 'NOT_LOCATED' | 'NOT_CLASSIFIED' | 'NOT_APPLICABLE';
+    catalogStatus?: 'YES' | 'NO' | 'NOT_APPLICABLE' | 'NOT_CLASSIFIED';
+}
+
 export interface ImageDetail {
+    catalogDetail?: CatalogDetail;
     imageFileName?: string; // to replace the one below with this
     fullFileName?:string; // to remove this 
     description?: string;

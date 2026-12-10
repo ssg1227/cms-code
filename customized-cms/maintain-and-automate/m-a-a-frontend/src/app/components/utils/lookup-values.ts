@@ -66,10 +66,13 @@ export class LookupValues {
             'technical',
       ]
     currentEvolutionSequence = 3;
-    rootImageSourceFolder = `/Users/shantanug/Downloads/Sketch-transit`
+    preQ426rootImageSourceFolder = `/Users/shantanug/Downloads/Sketch-transit`
     // galleryRoot = `/Users/shantanu/Documents/GitHub/js-frameworks/Angular_lte_4/shan-cms-template` ;
-    galleryRoot = `//Users/shantanug/Documents/GitHub/cms-code/customized-cms/cms-main/`;
+    preQ426galleryRoot = `//Users/shantanug/Documents/GitHub/cms-code/customized-cms/cms-main/`;
     // /Users/shantanug/Documents/GitHub/cms-code/customized-cms/cms-main/src/app/services/auth.service.ts
+    rootImageSourceFolder = `/Users/Shared/Sketch-transit`;
+
+    galleryRoot = `/Users/ShantanuGadkari1227/Development/cms-code/customized-cms/cms-main`;
     galleryRootRitchieBakes = `/Users/shantanug/Documents/GitHub/cms-code/assigments/cms-hub`;
     macbookAirGalleryRoot = `/Users/shantanu/Documents/GitHub/ssg1227-GuruDatta@9/cms-code/customized-cms/cms-main/` // ssg1227-GuruDatta@9/cms-code/customized-cms/cms-main/`
     rootImageDestinationFolder = `${this.galleryRoot}/src/assets/gallery-files/images`

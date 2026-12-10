@@ -39,13 +39,45 @@ export class AddImagesComponent implements OnInit {
     this.imagesMoved = true ;
     console.log(`passImageFolders ${JSON.stringify(imageFolders)}`);
   }
+  readonly catalogOptions = [
+    { label: 'Not classified', locationStatus: 'NOT_CLASSIFIED', catalogStatus: 'NOT_CLASSIFIED' },
+    { label: 'Not located', locationStatus: 'NOT_LOCATED', catalogStatus: 'NOT_APPLICABLE' },
+    { label: 'Located - not cataloged', locationStatus: 'LOCATED', catalogStatus: 'NO' },
+    { label: 'Located - cataloged', locationStatus: 'LOCATED', catalogStatus: 'YES' },
+    { label: 'Digital only - not applicable', locationStatus: 'NOT_APPLICABLE', catalogStatus: 'NOT_APPLICABLE' },
+    { label: 'Not located - previously cataloged', locationStatus: 'NOT_LOCATED', catalogStatus: 'YES' }
+  ];
+  catalogOption: number | 'spread' = 0;
   duplicateEntry = 'false';
+  get isDuplicateArtwork(): boolean {
+    return this.duplicateEntry === 'true' ||
+      this.jsonListing.some(line => /^\s*duplicate:\s*'true'/.test(line));
+  }
+  get catalogPreview(): string[] {
+    if (this.isDuplicateArtwork || !this.jsonListingFile || !this.jsonListing.length) return [];
+    if (this.catalogOption === 'spread') return ['catalogDetail: { ...this.catalogDetail },'];
+    const sourcePath = this.jsonListingFile.replace(/\\/g, '/');
+    const marker = '/src/assets/';
+    const assetIndex = sourcePath.indexOf(marker);
+    if (assetIndex < 0 || !sourcePath.endsWith('.ts')) return [];
+    const catalog = this.catalogOptions[this.catalogOption];
+    if (!catalog) return [];
+    return [
+      'catalogDetail: {',
+      `    listFilePath: ${JSON.stringify(sourcePath.substring(assetIndex + marker.length))},`,
+      `    locationStatus: '${catalog.locationStatus}',`,
+      `    catalogStatus: '${catalog.catalogStatus}'`,
+      '},'
+    ];
+  }
+
   jsonFileToUpdate(configFileFolderAndKeys:string[]) {
     this.jsonListingFile = configFileFolderAndKeys[0] ;
     this.duplicateEntry = configFileFolderAndKeys[2];
   } 
   jsonToUpdate(jsonStrings:string[]) {
     console.log(`jsonToUpdate ${jsonStrings}`);
+    this.catalogOption = 0;
     this.jsonListing =   jsonStrings;
   //  this.jsonListing = this.duplicateEntry === 'false' ? 
   //    jsonStrings: this.filterJSONStrings(jsonStrings) ; r
@@ -82,6 +114,8 @@ export class AddImagesComponent implements OnInit {
     this.imagesMoved = false;
     this.jsonListing = [] ;
     this.jsonListingFile = '';
+    this.catalogOption = 0;
+    this.duplicateEntry = 'false';
     
   }
   isPostDataReady() {
@@ -109,11 +143,12 @@ export class AddImagesComponent implements OnInit {
     // June 2025 C&O optional fileType. oneclick automation for 'most recent uploads', 'changers' and later on 'best'
     // also look at the switch... Changers file is selected from drop down and prepended with patj
     console.log(`POSTJSONUPDATE: ${JSON.stringify(this.jsonListing)} ${this.jsonListingFile}`) ;
+    const listingToSubmit = [...this.jsonListing];
     if(this.duplicateEntry === 'true' // DUPLICATE-11-2024 to substitute
           || fileType === 'recent uploads' || fileType === 'changers') {   // June 2025 C&O optional fileType will require path + duplicate true
       // old loop, circle around to use forEach
-      for (let i = 0; i < this.jsonListing.length;i++) {  this.jsonListing[i] =  this.jsonListing[i].replace('false','true'); }
-      for (let i = 0; i < this.jsonListing.length;i++) {  this.jsonListing[i] =  this.jsonListing[i].replace('${this.imageRoot}',this.listService.ImageRoot);  }
+      for (let i = 0; i < this.jsonListing.length;i++) {  listingToSubmit[i] = listingToSubmit[i].replace(/^(\s*duplicate:\s*)'false'/, "$1'true'"); }
+      for (let i = 0; i < this.jsonListing.length;i++) {  listingToSubmit[i] = listingToSubmit[i].replace('${this.imageRoot}',this.listService.ImageRoot);  }
     }
     switch(fileType){
       case 'recent uploads':
@@ -133,7 +168,22 @@ export class AddImagesComponent implements OnInit {
   //  this.fileToUpdate =  fileType === 'recent uploads'? this.lookupValues.mostRecentUploads: this.jsonListingFile;
   //  this.listService.updateListFile(this.jsonListing, this.jsonListingFile)
   // // June 2025 C&O latest uploads .. will use for changers and best and other special lists
-     this.listService.updateListFile(this.jsonListing, this.fileToUpdate)
+     if (fileType === 'regular' && !this.isDuplicateArtwork) {
+       const catalogLines = this.catalogPreview;
+       if (!catalogLines.length) {
+         alert('Select the original artwork list file before submitting catalog details.');
+         return;
+       }
+       if (this.catalogOption === 'spread' && !confirm(
+         'Use common catalog detail? Confirm the selected list declares this.catalogDetail. Automatic look-ahead is not yet available.')) return;
+       const entryStart = listingToSubmit.findIndex(line => line.trim() === '{');
+       if (entryStart < 0 || listingToSubmit.some(line => /^\s*catalogDetail\s*:/.test(line))) {
+         alert('Recompile the artwork entry without manually added catalog details.');
+         return;
+       }
+       listingToSubmit.splice(entryStart + 1, 0, ...catalogLines);
+     }
+     this.listService.updateListFile(listingToSubmit, this.fileToUpdate)
      .subscribe(
       (response:any)=> { 
         console.log('success') ;
