@@ -84,7 +84,7 @@ canvassSize:  'A4',
 content:  'color-pencil',
 dateUploaded:  'Thu Aug 28 2025 22:47:07 Indian Standard Time',
 
-album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 0} ,
+album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 1} ,
 duplicate:  'true',
 summaryLabel:  `Home Ganapati Sept 30 - Oct 2 2025`,
 fullFileName: `assets/gallery-files/images/religion/aumkar-shree-ganesh/ganesh-gte-11-2024/HomeGanapatiSept30-Oct2-2025.jpeg`,

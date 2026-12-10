@@ -89,9 +89,9 @@ canvassSize:  'A3',
 content:  '',
 dateUploaded:  'Mon Jul 14 2025 06:48:15 GMT-0700 (Pacific Daylight Time)',
 duplicate:  'false',
-summaryLabel:  `Baba Gurupoornima 2025 Samadhi Mandir`,album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 22} ,
+summaryLabel:  `Baba Gurupoornima 2025 Samadhi Mandir`,album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 17} ,
 albums: [  
-           { name: 'the-third-album', status: 'added', sequence: 35}
+           { name: 'the-third-album', status: 'added', sequence: 14}
 ],
 fullFileName: `${this.imageRoot}Baba-Gurupoornima-11x17-A4-july10-25.jpeg`,
 description: `<ul><li> Baba Gurupoornima 2025 Samadhi Mandir </li><li> Completed a previous unfinished sketch </li><li> Gurupoornima was Thu July 10 2025 </li><li> (Changers 2025 qualifier) to add to the physical album 'The Divine in colors so fine' an A4 copy was made  </li><li> another ground breaker.. allow multiple physical albums if the original list is only a soft copy list like this one </li><li> Uploaded July 14 2025 </li></ul>`,

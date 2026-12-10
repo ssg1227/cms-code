@@ -12,7 +12,17 @@ export class MahadevImageList {
          themeSummary:
          ``,
          files: [
+
 {
+canvassMaterial:  'Plain paper',
+canvassSize:  'A4',
+content:  'black-white',
+dateUploaded:  'Thu Dec 10 2026 10:41:16 GMT-0800 (Pacific Standard Time)',
+duplicate:  'true',
+summaryLabel:  `Mahadev Oct 30 pradosh - Dec 10 2026`,
+fullFileName: `assets/gallery-files/images/special-lists/alag-grouping-full-cycle/shades-and-shines-1/Mahadev-1030-1210-2026.jpeg`,
+description: `<ul><li> Mahadev Oct 30 pradosh - Dec 10 2026 </li><li> Long time no sketch of Mahadev </li><li> Complete Oct 30, upload Dec 10 2026 </li></ul>`,
+},{
 canvassMaterial:  'Plain paper',
 canvassSize:  'A4',
 content:  'black-white',

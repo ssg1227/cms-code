@@ -38,7 +38,7 @@ content:  'color-pencil',
 dateUploaded:  'Thu May 07  2026 22:29:59 GMT-0700 (Pacific Daylight Time)',
 duplicate:  'false',
 summaryLabel:  `Hanuman Ram Chola May 7 2026`
-,album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 35} ,
+,album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 28} ,
 fullFileName: `${this.imageRoot}Divine-34-Hanuman-Bahuk-Template-2-color-May726.jpeg`,
  description: `<ul><li>Hanuman wearimg Ram Chola </li>
  <li>Completed and uploaded May 7 2026 </li></ul>`,
@@ -68,7 +68,7 @@ canvassMaterial:  'Plain paper',
 canvassSize:  '',
 content:  '',
 dateUploaded:  'Sun Jul 13 2025 21:31:10 GMT-0700 (Pacific Daylight Time)',
-duplicate:  'true',album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 21} ,
+duplicate:  'true',album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 16} ,
 summaryLabel:  `Vari Symbolic July4, 13 2026`,
 fullFileName: `assets/gallery-files/images/religion/laxmi-vishnu-hanuman/Vari-July-4-2025.jpeg`,
 description: `<ul><li> Vari Symbolic July4, 13 2026 </li><li> Ashadi Ekadahi being July 6 this year, Varis(Sacred Pilgrimages) leave from different parts of Maharashtra to end at Pandharpur before this date  </li><li> Symbolic of 'Bhagwa' flags, Paduka Palkhi top, and Vithal Rakhumabai in the top left minature  </li><li> Completed July 4, uploaded July 13 2025 </li></ul>`,
@@ -100,7 +100,7 @@ description: `<b>A first with the Deity combination<br/>The 1st upload using one
 canvassMaterial:  'Plain paper',
 canvassSize:  'A4',
 content:  'black-white',contentOther: 'charcoal and shading',
-dateUploaded:  '06-01-2025 11:00',album: { name: 'the-third-album', status: 'added', sequence: 34},
+dateUploaded:  '06-01-2025 11:00',album: { name: 'the-third-album', status: 'added', sequence: 13},
 duplicate:  'false',
 evolution:  `<b>The first A3 Charcoal sketch. .. Also inserted a copy in 'Charcoal Times Other Colors Shines'<br/></B>`,
 evolutionSequence:  5,
@@ -235,7 +235,7 @@ description: `<ul><li> Sort of commemoratory drawing for the inauguration of Ram
                 {
                 canvassSize:  'A4',
                 content:  'color-pencil',
-                dateUploaded:  '07-15-2023',album: { name: 'the-third-album', status: 'added', sequence: 32},
+                dateUploaded:  '07-15-2023',album: { name: 'the-third-album', status: 'added', sequence: 11},
                 fullFileName: `${this.imageRoot}MarutiBW080622ToColorApril22023.jpeg`
                 ,
                 description: `<ul><li> Light copy of Hanuman Sketch of Aug 6 2022  </li>
@@ -249,7 +249,7 @@ description: `<ul><li> Sort of commemoratory drawing for the inauguration of Ram
                 {
                 canvassSize:  'A4',
                 content:  'color-pencil',
-                dateUploaded:  '07-15-2023',album: { name: 'the-third-album', status: 'added', sequence: 33},
+                dateUploaded:  '07-15-2023',album: { name: 'the-third-album', status: 'added', sequence: 12},
                 fullFileName: `${this.imageRoot}HanumanJayantiApril62023.jpeg`
                 ,
                 description: `<ul><li> For Hanuman Jayanti 2023 </li>

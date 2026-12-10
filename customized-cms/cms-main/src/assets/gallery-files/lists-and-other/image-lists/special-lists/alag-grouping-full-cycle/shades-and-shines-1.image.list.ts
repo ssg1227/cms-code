@@ -24,6 +24,21 @@ public allImageList:ImageElement[]  =  [
             themeSummary: '',
 files: [
 {
+catalogDetail: {
+    listFilePath: "gallery-files/lists-and-other/image-lists/special-lists/alag-grouping-full-cycle/shades-and-shines-1.image.list.ts",
+    locationStatus: 'LOCATED',
+    catalogStatus: 'YES'
+},
+canvassMaterial:  'Plain paper',
+canvassSize:  'A4',
+content:  'black-white',
+dateUploaded:  'Thu Dec 10 2026 10:41:16 GMT-0800 (Pacific Standard Time)',
+duplicate:  'false',
+summaryLabel:  `Mahadev Oct 30 pradosh - Dec 10 2026`,
+fullFileName: `${this.imageRoot}Mahadev-1030-1210-2026.jpeg`,
+description: `<ul><li> Mahadev Oct 30 pradosh - Dec 10 2026 </li><li> Long time no sketch of Mahadev </li><li> Complete Oct 30, upload Dec 10 2026 </li></ul>`,
+},
+{
 canvassMaterial:  'Plain paper',
 canvassSize:  '',
 content:  'black-white',

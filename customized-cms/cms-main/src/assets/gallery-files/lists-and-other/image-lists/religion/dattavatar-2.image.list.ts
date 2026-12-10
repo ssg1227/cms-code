@@ -19,6 +19,40 @@ public allImageList:ImageElement[]  =  [
             themeSummary: '',
 files: [
 {
+catalogDetail: {
+    listFilePath: "gallery-files/lists-and-other/image-lists/religion/dattavatar-2.image.list.ts",
+    locationStatus: 'LOCATED',
+    catalogStatus: 'YES'
+},
+album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 30 },
+canvassMaterial:  'Plain paper',
+canvassSize:  '',
+content:  '',
+dateUploaded:  'Thu Dec 10 2026 08:24:23 GMT-0800 (Pacific Standard Time)',
+duplicate:  'false',
+summaryLabel:  `Guru Poornima Banyan Tree theme July 28 2026`,
+fullFileName: `${this.imageRoot}GuruPoornima-0728-12102026.jpeg`,
+description: `<ul><li> Guru Poornima Banyan Tree theme July 28 2026 </li><li> Showing Guru sequence starting with the Mother, father, spiritual Guru </li><li> Completed July 28, uploaded Dec 10, 2026 </li></ul>`,
+},
+
+{
+catalogDetail: {
+    listFilePath: "gallery-files/lists-and-other/image-lists/religion/dattavatar-2.image.list.ts",
+    locationStatus: 'LOCATED',
+    catalogStatus: 'YES'
+},
+album: { name: 'the-divine-in-colors-so-fine', status: 'added', sequence: 31 },
+
+canvassMaterial:  'Plain paper',
+canvassSize:  'A4',
+content:  '',
+dateUploaded:  'Thu Dec 10 2026 08:06:14 GMT-0800 (Pacific Standard Time)',
+duplicate:  'false',
+summaryLabel:  `Guru Nanak Jayanti 11-23-26 - Dec 10 2026`,
+fullFileName: `${this.imageRoot}GuruNanakJayantiNov23-Dec102026.jpeg`,
+description: `<ul><li> Guru Nanak Jayanti 11-23-26 - Dec 10 2026 </li><li> For Guru Nanak Jayanti 2026.  </li><li> Faded copy of the B&W original Nov 11 2020 </li><li> colored the copy - this covered probably 2 days (I had spent probably a month on the original but then I was 'new' and that drawing is from scratch) </li></ul>`,
+},
+{
 
 canvassMaterial:  'other',
 canvassSize:  'other',
