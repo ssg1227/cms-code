@@ -389,3 +389,40 @@ box-shadow: 0 4px 8px  rgba(25,25,0,0.7);;
     height: 99%;
 }
 }
+/* Pre-freeze search refinement. Dedicated full-width search row. */
+.artwork-search { display: flex; flex-direction: column; gap: 5px; width: 100%; min-width: 0; max-width: 100%; font: 14px/1.35 Arial, sans-serif; box-sizing: border-box; }
+.artwork-search-label { color: #243e58; font-weight: 600; }
+.artwork-search-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.artwork-search-field { display: flex; align-items: center; flex: 1 1 150px; min-width: 0; background: white; border: 1px solid #8099ad; border-radius: 8px; padding: 0 9px; gap: 7px; }
+.artwork-search-field svg { width: 18px; height: 18px; flex: none; color: #53677c; }
+.artwork-search-field input { width: 100%; min-width: 0; border: 0; background: transparent; padding: 10px 0; font: inherit; color: #243e58; outline: none; }
+.artwork-search-field:focus-within { outline: 2px solid #294e78; outline-offset: 2px; }
+.artwork-search-submit, .artwork-search-help, .artwork-search-clear, .artwork-help-close { font: 600 14px Arial, sans-serif; cursor: pointer; box-sizing: border-box; }
+.artwork-search-submit { background: #294e78; color: white; border: 1px solid #294e78; border-radius: 8px; padding: 10px 13px; min-height: 40px; }
+.artwork-search-submit:disabled { opacity: .55; cursor: default; }
+.artwork-search-help { border: 1px solid #8099ad; border-radius: 50%; width: 40px; height: 40px; background: white; color: #294e78; font-size: 20px; flex: none; }
+.artwork-search-clear { background: transparent; color: #243e58; border: 0; text-decoration: underline; padding: 8px; }
+.artwork-help-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); box-sizing: border-box; padding: 0; border: 1px solid #8099ad; border-radius: 14px; background: #fff; color: #243e58; font: 16px/1.5 Arial, sans-serif; box-shadow: 0 12px 40px #0003; overflow: auto; }
+.artwork-help-dialog::backdrop { background: rgba(15, 30, 45, .55); }
+.artwork-help-content { position: relative; padding: 24px; }
+.artwork-help-content h2 { font-size: 22px; margin: 0 30px 12px 0; }
+.artwork-help-close { position: absolute; top: 10px; right: 12px; background: transparent; border: 0; color: #294e78; font-size: 26px; width: 36px; height: 36px; }
+.artwork-help-keywords { display: flex; flex-wrap: wrap; gap: 8px; }
+.artwork-help-keywords span { background: #eaf2f7; border-radius: 6px; padding: 5px 10px; }
+@media screen and (max-width: 1128px) {
+    .artwork-search { flex: 0 0 auto; width: 100%; margin: 0; }
+}
+
+/* Search row below the main header; reserve gallery space on desktop. */
+.artwork-search-row { margin: 0 5px 5px; padding: 6px 12px; box-sizing: border-box; background: rgba(55, 240, 255, .25); border: 1px solid rgba(5, 5, 255, .25); border-radius: 7px; }
+.artwork-search-controls { flex-wrap: nowrap; }
+.artwork-search-field { flex: 1 1 0; }
+.artwork-search-controls button { margin: 0; flex-shrink: 0; }
+@media screen and (min-width:1129px) {
+    .login-intro .lower-ninety { height: calc(75vh - 76px); }
+}
+@media screen and (max-width:500px) {
+    .artwork-search-row { margin: 0 0 5px; padding: 6px; }
+    .artwork-search-controls { flex-wrap: wrap; }
+    .artwork-search-field { flex-basis: 120px; }
+}

@@ -15,9 +15,34 @@
         </div>
         <div  id="upper-ten-right-box" [innerHTML]="StatsSummary"> </div>
     </div>
+    <div class="artwork-search-row">
+        <form class="artwork-search" (ngSubmit)="runArtworkSearch()">
+          <label class="artwork-search-label" for="artwork-search-input">Explore the artwork collection</label>
+          <div class="artwork-search-controls">
+            <div class="artwork-search-field">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+              <input id="artwork-search-input" name="artworkSearch" [(ngModel)]="searchQuery" placeholder="Search drawings..." />
+            </div>
+            <button class="artwork-search-submit" type="submit" [disabled]="searchQuery.trim().length < 2">Search</button>
+            <button class="artwork-search-help" type="button" aria-label="Search help" title="Search help" (click)="searchHelp.showModal()">?</button>
+            <button class="artwork-search-clear" type="button" *ngIf="searchActive" (click)="clearArtworkSearch()">Clear</button>
+          </div>
+        </form>
+        <dialog #searchHelp class="artwork-help-dialog" aria-labelledby="artwork-help-title" (click)="$event.target === searchHelp && searchHelp.close()">
+          <div class="artwork-help-content">
+            <button class="artwork-help-close" type="button" aria-label="Close search help" (click)="searchHelp.close()">&times;</button>
+            <h2 id="artwork-help-title">Search help</h2>
+            <p>Search the artwork collection using keywords such as:</p>
+            <div class="artwork-help-keywords"><span>Ganesh</span><span>A380</span><span>Mumbai</span><span>Deccan Queen</span></div>
+            <p>Enter at least two characters and press Enter or click Search. You can use more than one keyword.</p>
+            <p>Up to 40 matching drawings are displayed, subject to your access permissions.</p>
+            <button class="artwork-search-submit" type="button" (click)="searchHelp.close()">Close</button>
+          </div>
+        </dialog>
+    </div>
     <div class="flex-container">
     <div class="lower-ninety outerdiv" ><!--  *ngIf="showContactPage == false" ; else showEmail-->     
-       <div id="leafCards"  *ngIf="isLeafParent=='true' && imageGroups.length > 0" class="outerdiv" >Image Gallery<!-- have to repeat outerdiv for flex style -->
+       <div id="leafCards"  *ngIf="isLeafParent=='true' && imageGroups.length > 0" class="outerdiv" >{{searchActive ? searchMessage : 'Image Gallery'}}<!-- have to repeat outerdiv for flex style -->
         <!--<div *ngFor="let grpImag of imageGroups; let i = index;">  --> 
           <!-- commented containg div above May 29 2025+ angular feature based and other optimization-->
           <app-image-card *ngFor="let grpImag of imageGroups; let i = index;"
@@ -28,7 +53,7 @@
             [cardSelected]="currentCellSelected"></app-image-card>
        <!--  </div>--> 
        </div>
-        <div *ngFor="let card of currentCardList; let i = index; trackBy: trackById">
+        <div *ngFor="let card of (searchActive ? [] : currentCardList); let i = index; trackBy: trackById">
            <app-image-card 
             [cardIndex]="i" 
             (clickedIndex)="compareSelected($event,i)" 
@@ -36,7 +61,7 @@
             [cardSelected]="currentCellSelected"></app-image-card>
          
        </div>
-       <div *ngIf="isLeafParent=='true' && imageGroups.length == 0">EMPTY CONTENT; </div> 
+       <div *ngIf="isLeafParent=='true' && imageGroups.length == 0">{{searchActive ? searchMessage : 'EMPTY CONTENT;'}} </div> 
   <!-- ##### Uncomment later for image expansion. Refer to content list of old code - -->
  <!--- MOVED MODAL TO DIV expanded display 
        Functionality copied over from the attempted to genericize 'cms-hub'

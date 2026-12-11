@@ -1,3 +1,4 @@
+import { buildSearchIndex, searchArtwork, SearchEntry } from '../../../services/artwork-search';
 import { Component,  ElementRef, Renderer2 } from '@angular/core';
 import { Router } from '@angular/router';
 import { staticText } from '@settings-and-models/static-text-other-constants';
@@ -163,13 +164,84 @@ export class ContentViewerComponent {
   cmsLogout(){
     this.authService.logout() ;
    }
-   noContent = false ;
+   searchQuery = '';
+  searchActive = false;
+  searchMessage = '';
+  private searchIndex: SearchEntry[] | null = null;
+  private searchLists: any = null;
+  private searchCore = false;
+  runArtworkSearch(): void {
+    const query = this.searchQuery.trim();
+    if (query.length < 2) return;
+    this.stopSlideshow();
+    this.closeSearchSlide();
+    const lists = this.coreContentService.ContentList;
+    const isCore = (localStorage.getItem('userRoles') || '').split(/[^a-zA-Z]+/).includes('core');
+    if (!this.searchIndex || this.searchLists !== lists || this.searchCore !== isCore) {
+      this.searchIndex = buildSearchIndex(lists, isCore);
+      this.searchLists = lists;
+      this.searchCore = isCore;
+    }
+    const files = searchArtwork(this.searchIndex, query);
+    this.searchActive = true;
+    this.isLeafParent = 'true';
+    this.isCore = isCore;
+    this.userRoles = localStorage.getItem('userRoles') || '';
+    this.currentPage = 1;
+    this.currentCellSelected = 0;
+    this.selectedImage = null;
+    this.imageGroups = [];
+    this.selectedImageList = [];
+    this.allImageList = [{folder: '', files}];
+    if (files.length) this.loadImages();
+    this.searchMessage = files.length ? `Search: ${query} — ${files.length} result(s)` : `No matching drawings for ${query}`;
+  }
+  private closeSearchSlide(): void {
+    const slide = document.getElementById('div-container');
+    if (slide) slide.style.display = 'none';
+    const cards = document.getElementById('leafCards');
+    if (cards) cards.style.display = 'flex';
+  }
+  clearArtworkSearch(): void {
+    this.stopSlideshow();
+    this.closeSearchSlide();
+    this.searchActive = false;
+    this.searchQuery = '';
+    this.searchMessage = '';
+    this.selectedImage = null;
+    this.imageGroups = [];
+    this.isLeafParent = localStorage.getItem('isLeafParent');
+    if (this.isLeafParent === 'true') {
+      const data = this.coreContentService.loadSelectedContent(localStorage.getItem('current-menu') || localStorage.getItem('key') || '');
+      if (data?.gen?.allImageList?.[0]?.files?.length) {
+        this.allImageList = data.gen.allImageList;
+        this.loadImages();
+      }
+    }
+  }
+  noContent = false ;
    isEmptyList():boolean {
      
     this.noContent = (this.isLeafParent === 'true' && this.imageGroups.length === 0) || (this.currentCardList == null || this.currentCardList.length ===0)
     return this.noContent ;
    }
    compareSelected(a:any, b:any) { 
+    if (this.searchActive) {
+      if (!isNaN(a)) {
+        this.inlineExpand = 'true';
+        this.currentCellSelected = Number(a);
+        this.selectedImage = this.imageGroups[this.currentCellSelected];
+        const slide = document.getElementById('div-container');
+        const cards = document.getElementById('leafCards');
+        if (slide && this.selectedImage) slide.style.display = 'block';
+        if (cards) cards.style.display = 'none';
+        return;
+      }
+      this.stopSlideshow();
+      this.searchActive = false;
+      this.searchMessage = '';
+      this.selectedImage = null;
+    }
      // from the emit - if 'a' is a number, then a picture was clicked (leaf) else it isa node
     // resetting the modal for pic expansiom
     this.inlineExpand =  'false'; 
@@ -317,7 +389,7 @@ export class ContentViewerComponent {
           }
           this.currentIndex = 0;
           this.currentImage = this.selectedImageList[0];
-          if (this.currentImage.iterations !== null && this.currentImage.iterations.length > 0) {
+          if (this.currentImage?.iterations?.length > 0) {
             //this.currentImage.iterations.unshift(this.currentImage.image );
             this.currentImage.iterationIndex = 0;
           
@@ -416,7 +488,7 @@ export class ContentViewerComponent {
           }
           this.currentIndex = 0;
           this.currentImage = this.selectedImageList[0];
-          if (this.currentImage.iterations !== null && this.currentImage.iterations.length > 0) {
+          if (this.currentImage?.iterations?.length > 0) {
             //this.currentImage.iterations.unshift(this.currentImage.image );
             this.currentImage.iterationIndex = 0;
           
