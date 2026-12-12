@@ -3,6 +3,7 @@ import { Component,  ElementRef, Renderer2 } from '@angular/core';
 import { Router } from '@angular/router';
 import { staticText } from '@settings-and-models/static-text-other-constants';
 import  { AuthService } from 'src/app/services/auth.service';
+import { ContextedCoreContentService } from 'src/app/services/contexted-core-content.service';
 import { CoreContentService } from 'src/app/services/core-content.service';
 import { TreeNodeElement } from '@settings-and-models/tree-node-element' ;
 import { BreadCrumb } from '@settings-and-models/bread-crumbs';
@@ -83,7 +84,8 @@ export class ContentViewerComponent {
     return `${JSON.stringify(imageELement["description"])}`;
   }
   constructor(private router:Router, private authService:AuthService, private coreContentService: CoreContentService,
-    private elRef: ElementRef, private renderer: Renderer2) {
+    private elRef: ElementRef, private renderer: Renderer2,
+    private contextedCoreContentService: ContextedCoreContentService) {
     this.viewportHeight = window.outerHeight ;
     this.testMode = this.coreContentService.TestMode ;
       // @ts-ignore: Object is possibly 'null'.
@@ -168,25 +170,30 @@ export class ContentViewerComponent {
   searchActive = false;
   searchMessage = '';
   private searchIndex: SearchEntry[] | null = null;
-  private searchLists: any = null;
-  private searchCore = false;
+  private searchUserKey = '';
   runArtworkSearch(): void {
     const query = this.searchQuery.trim();
     if (query.length < 2) return;
     this.stopSlideshow();
     this.closeSearchSlide();
-    const lists = this.coreContentService.ContentList;
-    const isCore = (localStorage.getItem('userRoles') || '').split(/[^a-zA-Z]+/).includes('core');
-    if (!this.searchIndex || this.searchLists !== lists || this.searchCore !== isCore) {
+    // Resolve search identity independently of the gallery login/cache.
+    const enteredUserId = (localStorage.getItem('userId') || '').trim();
+    const searchUser = this.authService.userList.find(user => user.userName === enteredUserId)
+      ?? this.authService.userList.find(user => user.userName === 'default');
+    const userRoles = searchUser?.userRoles ?? [];
+    const isCore = userRoles.includes('core');
+    const searchUserKey = JSON.stringify([searchUser?.userName, userRoles]);
+    if (!this.searchIndex || this.searchUserKey !== searchUserKey) {
+      const lists: Parameters<ContextedCoreContentService['loadContextedContentList']>[0] = [];
+      this.contextedCoreContentService.loadContextedContentList(lists, searchUser ?? null);
       this.searchIndex = buildSearchIndex(lists, isCore);
-      this.searchLists = lists;
-      this.searchCore = isCore;
+      this.searchUserKey = searchUserKey;
     }
     const files = searchArtwork(this.searchIndex, query);
     this.searchActive = true;
     this.isLeafParent = 'true';
     this.isCore = isCore;
-    this.userRoles = localStorage.getItem('userRoles') || '';
+    this.userRoles = userRoles.join(',');
     this.currentPage = 1;
     this.currentCellSelected = 0;
     this.selectedImage = null;
@@ -195,6 +202,10 @@ export class ContentViewerComponent {
     this.allImageList = [{folder: '', files}];
     if (files.length) this.loadImages();
     this.searchMessage = files.length ? `Search: ${query} — ${files.length} result(s)` : `No matching drawings for ${query}`;
+  }
+  private restoreGallerySearchRoles(): void {
+    this.userRoles = localStorage.getItem('userRoles') || '';
+    this.isCore = this.userRoles.split(/[^a-zA-Z]+/).includes('core');
   }
   private closeSearchSlide(): void {
     const slide = document.getElementById('div-container');
@@ -206,6 +217,7 @@ export class ContentViewerComponent {
     this.stopSlideshow();
     this.closeSearchSlide();
     this.searchActive = false;
+    this.restoreGallerySearchRoles();
     this.searchQuery = '';
     this.searchMessage = '';
     this.selectedImage = null;
@@ -239,6 +251,7 @@ export class ContentViewerComponent {
       }
       this.stopSlideshow();
       this.searchActive = false;
+      this.restoreGallerySearchRoles();
       this.searchMessage = '';
       this.selectedImage = null;
     }
@@ -400,7 +413,7 @@ export class ContentViewerComponent {
     // Probably because this component gets loaded before login, or page life cycle issues, putting this code in ngInit was causing issues.
     // This is a confirmed location where the core user type is set, so thought best to initialize here
     // @ts-ignore: Object is possibly 'null'.
-     this.userRoles = localStorage.getItem("userRoles") ; // core user type
+     this.userRoles = localStorage.getItem("userRoles") || '' ; // core user type
      this.isCore = (this.userRoles.indexOf('core')>=0)?true:false ;
     }
     let foundList:ImageElement[] = [] ;
