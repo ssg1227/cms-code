@@ -21,7 +21,7 @@ export function buildSearchIndex(lists: any[], isCore: boolean): SearchEntry[] {
         const key=String(path).replace(/^\//,'');
         if(entries.has(key)) continue;
         entries.set(key, {file:{...file, fullFileName:path}, label:normalize(file.summaryLabel),
-          text:normalize([file.description, file.summaryLabel, ...(file.iterations ?? []).map((i:any)=>i?.description)].join(' '))});
+          text:normalize([file.description, file.summaryLabel].join(' '))});
       }
     }
   }
@@ -31,6 +31,14 @@ export function searchArtwork(index: SearchEntry[], input: string): any[] {
   const query = normalize(input);
   if (query.length < 2) return [];
   const words = query.split(' ');
-  return index.filter(entry => words.every(word => entry.text.includes(word)))
-    .slice(0, SEARCH_LIMIT).map(entry => entry.file);
+  return index.map((entry, order) => {
+    const tokens = new Set(entry.text.split(' '));
+    if (!words.every(word => tokens.has(word))) return null;
+    const phrase = ` ${query} `;
+    const score = (` ${entry.label} `.includes(phrase) ? 2 : 0)
+      + (` ${entry.text} `.includes(phrase) ? 1 : 0);
+    return {entry, order, score};
+  }).filter((match): match is NonNullable<typeof match> => match !== null)
+    .sort((a, b) => b.score - a.score || a.order - b.order)
+    .slice(0, SEARCH_LIMIT).map(match => match.entry.file);
 }
