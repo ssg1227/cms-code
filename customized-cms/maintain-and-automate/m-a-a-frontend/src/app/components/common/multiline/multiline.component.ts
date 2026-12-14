@@ -22,11 +22,12 @@ export class MultilineComponent implements OnInit, OnChanges {
   }
   // This lifecycle hook will detect changes to the input property
   ngOnChanges(changes: SimpleChanges): void {
-    this.textLines = JSON.parse(JSON.stringify(changes['passedTextList'].currentValue));
     if (changes['passedTextList']) {
+      this.textLines = JSON.parse(JSON.stringify(changes['passedTextList'].currentValue));
       console.log('Input changed:', changes['passedTextList'].currentValue);
     }
   }
+  trackLineIndex(index: number): number { return index; }
   addLine() {
     this.textLines.push("") ;
   }

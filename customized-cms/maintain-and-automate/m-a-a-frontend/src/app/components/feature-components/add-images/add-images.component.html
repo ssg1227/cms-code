@@ -23,6 +23,19 @@
             <br/>
             {{jsonListingFile}}  
             <button (click)="toggleFinalEdit()">Toggle Edit content</button>
+            <section *ngIf="showFinalEdit && jsonListing.length">
+                <button type="button" (click)="showAlbumPicker = !showAlbumPicker">Add to physical album list</button>
+                <div *ngIf="showAlbumPicker">
+                    <p>Click Done in the editor first to retain any manual edits.</p>
+                    <label for="physicalAlbum">Physical album</label>
+                    <select id="physicalAlbum" [(ngModel)]="selectedAlbum">
+                        <option value="">Select album</option>
+                        <option *ngFor="let album of albumRegistry" [value]="album.name">{{album.name}}</option>
+                    </select>
+                    <span *ngIf="nextAlbumSequence !== null">Next sequence: {{nextAlbumSequence}}</span>
+                    <button type="button" [disabled]="nextAlbumSequence === null" (click)="addPhysicalAlbum()">Add to JSON</button>
+                </div>
+            </section>
             <app-multiline *ngIf="showFinalEdit == true" [passedTextList]= "jsonListing" [larger]="true" (multiTextDone)="editJSONListing($event)"></app-multiline>
    
             <ul  *ngIf="jsonListing != null && jsonListing.length > 0">
@@ -63,13 +76,14 @@
                         <app-set-list-folder (configFileFound)="jsonFileToUpdate($event)"></app-set-list-folder>
                     -->
                         <app-lists-folders  (configFileFound)="jsonFileToUpdate($event)"></app-lists-folders>
-                        <div *ngIf="jsonListingFile && jsonListing.length && !isDuplicateArtwork">
+                        <div>
                             <label for="catalogOption">Artwork Cataloging Status</label>
-                            <select id="catalogOption" [(ngModel)]="catalogOption">
+                            <select id="catalogOption" [(ngModel)]="catalogOption" [disabled]="isDuplicateArtwork">
                                 <option *ngFor="let option of catalogOptions; let i = index" [ngValue]="i">{{option.label}}</option>
                                 <option [ngValue]="'spread'">Use common catalog detail (ellipsis)</option>
                             </select>
                             <p *ngIf="catalogOption === 'spread'">Use only when the selected list declares this.catalogDetail. Automatic look-ahead is pending.</p>
+                            <p *ngIf="isDuplicateArtwork">Catalog details are not written for duplicate artwork.</p>
                             <pre>{{catalogPreview.join('\n')}}</pre>
                         </div>
                         </div>

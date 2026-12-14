@@ -1,3 +1,4 @@
+import { ALBUM_REGISTRY } from './album-registry';
 import { LookupValues } from '../../utils/lookup-values';
 import { Component, OnInit } from '@angular/core';
 import { ListService } from '../../../services/list.service';
@@ -15,6 +16,33 @@ export class AddImagesComponent implements OnInit {
   jsonListingFile =""
   jsonListing:string[] = [] ;
   showFinalEdit = false ;
+  readonly albumRegistry = ALBUM_REGISTRY;
+  showAlbumPicker = false;
+  selectedAlbum = '';
+  get nextAlbumSequence(): number | null {
+    const album = this.albumRegistry.find(item => item.name === this.selectedAlbum);
+    return album ? album.lastSequence + 1 : null;
+  }
+  addPhysicalAlbum(): void {
+    const sequence = this.nextAlbumSequence;
+    if (sequence === null || !this.jsonListing.length) return;
+    // One-off: do not overwrite existing album metadata, including manual edits.
+    if (this.jsonListing.some(line => /^\s*albums?\s*:/.test(line))) {
+      alert('Album metadata already exists. Edit it manually if necessary.');
+      return;
+    }
+    const start = this.jsonListing.findIndex(line => line.trim() === '{');
+    if (start < 0) {
+      alert('Compile the artwork JSON first.');
+      return;
+    }
+    const lines = [...this.jsonListing];
+    lines.splice(start + 1, 0,
+      `album: { name: '${this.selectedAlbum}', status: 'added', sequence: ${sequence} },`);
+    this.jsonListing = lines;
+    this.showAlbumPicker = false;
+    this.selectedAlbum = '';
+  }
   lookupValues = new LookupValues();
    // June 2025 C&O o oneclick automation for   'changers' and later on 'best' 
   changerYearOptions:any = this.lookupValues.changerYearOptions;
@@ -77,7 +105,8 @@ export class AddImagesComponent implements OnInit {
   } 
   jsonToUpdate(jsonStrings:string[]) {
     console.log(`jsonToUpdate ${jsonStrings}`);
-    this.catalogOption = 0;
+    this.showAlbumPicker = false;
+    this.selectedAlbum = '';
     this.jsonListing =   jsonStrings;
   //  this.jsonListing = this.duplicateEntry === 'false' ? 
   //    jsonStrings: this.filterJSONStrings(jsonStrings) ; r
@@ -110,6 +139,8 @@ export class AddImagesComponent implements OnInit {
    
   }
   reset() {
+    this.showAlbumPicker = false;
+    this.selectedAlbum = '';
     this.imageList = [];
     this.imagesMoved = false;
     this.jsonListing = [] ;
