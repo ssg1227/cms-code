@@ -1,0 +1,9 @@
+{
+  "freddie": ["freddi", "freddy", "fredi"],
+  "ganesh": ["ganesha", "ganapati", "ganpati"],
+  "mumbai": ["bombay"],
+  "shivaji": ["shiwaji", "chhatrapati shivaji"],
+  "a380": ["a-380", "airbus a380"],
+  "jumbo": ["boeing 747", "boeing jumbo", "747", "a380", "elephant" ],
+  "tagore": ["rabindranath tagore", "tagor", "rabindranath"]
+}

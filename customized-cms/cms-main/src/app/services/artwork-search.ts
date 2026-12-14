@@ -1,3 +1,4 @@
+import searchAliases from "./search-aliases.json";
 // Local keyword search. No network calls or external dependencies.
 export const SEARCH_LIMIT = 40;
 export function normalize(value: unknown): string {
@@ -27,15 +28,39 @@ export function buildSearchIndex(lists: any[], isCore: boolean): SearchEntry[] {
   }
   return Array.from(entries.values());
 }
+// Normalize each alias group once. Match complete words/phrases only.
+const aliasGroups = Object.entries(searchAliases).filter(([, variants]) => Array.isArray(variants))
+  .map(([canonical, variants]) => Array.from(new Set([canonical, ...variants].map(normalize))).filter(Boolean));
+
+function matchesWithAliases(text: string, words: string[]): boolean {
+  const padded = ` ${text} `;
+  const tokens = new Set(text.split(' '));
+  const reachable = new Array<boolean>(words.length + 1).fill(false);
+  reachable[0] = true;
+  for (let i = 0; i < words.length; i++) {
+    if (!reachable[i]) continue;
+    if (tokens.has(words[i])) reachable[i + 1] = true;
+    for (const group of aliasGroups) {
+      if (!group.some(alias => padded.includes(` ${alias} `))) continue;
+      for (const alias of group) {
+        const length = alias.split(' ').length;
+        if (words.slice(i, i + length).join(' ') === alias) reachable[i + length] = true;
+      }
+    }
+  }
+  return reachable[words.length];
+}
+
 export function searchArtwork(index: SearchEntry[], input: string): any[] {
   const query = normalize(input);
   if (query.length < 2) return [];
   const words = query.split(' ');
   return index.map((entry, order) => {
     const tokens = new Set(entry.text.split(' '));
-    if (!words.every(word => tokens.has(word))) return null;
+    const exact = words.every(word => tokens.has(word));
+    if (!exact && !matchesWithAliases(entry.text, words)) return null;
     const phrase = ` ${query} `;
-    const score = (` ${entry.label} `.includes(phrase) ? 2 : 0)
+    const score = (exact ? 4 : 0) + (` ${entry.label} `.includes(phrase) ? 2 : 0)
       + (` ${entry.text} `.includes(phrase) ? 1 : 0);
     return {entry, order, score};
   }).filter((match): match is NonNullable<typeof match> => match !== null)
