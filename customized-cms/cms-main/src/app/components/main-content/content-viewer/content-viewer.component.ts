@@ -25,8 +25,20 @@ export class ContentViewerComponent {
     
   ];
   parentDescripion:string| undefined = '';
+  get currentCategoryLabel(): string {
+    return this.coreContentService.ParentLabel || '';
+  }
+  get currentCategoryCrumb(): BreadCrumb | undefined {
+    const trail = this.breadCrumbs ?? [];
+    const last = trail[trail.length - 1];
+    return last && last.label === this.currentCategoryLabel ? last : undefined;
+  }
+  get navigationBreadcrumbs(): BreadCrumb[] {
+    const trail = this.breadCrumbs ?? [];
+    return !this.searchActive && this.currentCategoryCrumb ? trail.slice(0, -1) : trail;
+  }
   appTitle= staticText.appTitle;
-  appAuthor= staticText.appAuthor;
+  appAuthor = 'Shantanu';
   appContent = staticText.introContentList[0];
   isLeafParent = localStorage.getItem("isLeafParent") ;
   key = '';
@@ -91,6 +103,8 @@ export class ContentViewerComponent {
       // @ts-ignore: Object is possibly 'null'.
   }
   ngOnInit() {
+    this.breadCrumbs = this.coreContentService.BreadCrumbs ?? this.breadCrumbs;
+    this.parentDescripion = this.coreContentService.ParentDescription;
     this.isLeafParent = localStorage.getItem("isLeafParent") ;// @ts-ignore: Object is possibly 'null'.
     this.currentMenu = localStorage.getItem("current-menu") ;
     if (this.testMode === true) {
@@ -131,11 +145,15 @@ export class ContentViewerComponent {
    get WelcomeMessage():string {
     return this.coreContentService.WelcomeMessage;
    }
+   get displayUserName(): string {
+    const name = this.WelcomeMessage.replace(/^Welcome\s+/i, '').trim();
+    return name.charAt(0).toUpperCase() + name.slice(1);
+   }
    get StatsSummary():string {
     const summary = this.coreContentService.SketchStats ;
     // Styling changes 12/2024+ 
     // Label overflow return ` <p> ${summary.userName}<br/>Categories:${summary.subjects}<br/> Total:${summary.totalCounts}`;
-    return ` <p> Categories:${summary.subjects}<br/> Total:${summary.totalCounts}`;
+    return `Categories: ${summary.subjects}<br/>Total: ${summary.totalCounts}`;
    
    }
    get ImageLabel():string {

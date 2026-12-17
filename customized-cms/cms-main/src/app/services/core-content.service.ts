@@ -61,6 +61,10 @@ export class CoreContentService {
    }
   private breadCrumbs?:BreadCrumb[] =[] ;
   private parentDescription?:string ='';
+  private parentLabel = '';
+  get ParentLabel(): string {
+    return this.parentLabel;
+  }
   private testMode = false ;
   // gets 
   get TestMode():boolean {
@@ -159,6 +163,7 @@ export class CoreContentService {
     let currentParent = this.UserMenus.find((x) => x.key === currentParentKey) ;
     // let currentParent = MenuTreeElements.find((x) => x.key === currentParentKey) ;
     this.breadCrumbs  = currentParent?.breadCrumb ;
+    this.parentLabel = currentParent?.label ?? '';
     this.parentDescription = currentParent?.description !== undefined ? currentParent?.description: currentParent?.label;
     return retCardList ;
   }

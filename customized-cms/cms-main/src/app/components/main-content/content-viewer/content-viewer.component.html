@@ -1,27 +1,54 @@
 <div class='login-intro' style='margin:auto;'>
     <div class="upper-ten">
-        <H2>{{appTitle}}<br/><span id="author" >{{appAuthor}}</span></H2> 
-        <div id="upper-ten-central-box">
-            <span *ngFor="let breadCrumb of breadCrumbs" >  <a   *ngIf="breadCrumb.link != ''"
-                    [routerLink]="[breadCrumb.link,breadCrumb.params]" 
-                            (click)="compareSelected(breadCrumb.params,0)">{{breadCrumb.label}} >>> </a> 
-                <span *ngIf="breadCrumb.link == ''">{{breadCrumb.label}}</span>
-            </span><br/><div>    {{parentDescripion}}<p *ngIf="isLeafParent=='true' && imageGroups.length > 0">Images: {{imageGroups.length}}</p></div>
-        
+        <h2 class="gallery-brand">{{appTitle}}<span id="author">{{appAuthor}}</span></h2>
+        <div class="gallery-context">
+            <nav class="gallery-breadcrumbs" aria-label="Gallery navigation">
+                <ng-container *ngFor="let breadCrumb of navigationBreadcrumbs">
+                    <a *ngIf="breadCrumb.link != ''" [routerLink]="[breadCrumb.link,breadCrumb.params]"
+                       (click)="compareSelected(breadCrumb.params,0)">{{breadCrumb.label}}</a>
+                    <span *ngIf="breadCrumb.link == ''">{{breadCrumb.label}}</span>
+                </ng-container>
+            </nav>
+            <div class="gallery-category-line" *ngIf="currentCategoryLabel || searchActive || isLeafParent == 'true' || parentDescripion">
+                <strong *ngIf="searchActive; else categoryTitle">Search results</strong>
+                <ng-template #categoryTitle>
+                    <a *ngIf="currentCategoryCrumb?.link; else plainCategory" class="gallery-category-title"
+                       [routerLink]="[currentCategoryCrumb?.link,currentCategoryCrumb?.params]"
+                       (click)="compareSelected(currentCategoryCrumb?.params,0)">{{currentCategoryLabel}}</a>
+                    <ng-template #plainCategory><strong>{{currentCategoryLabel}}</strong></ng-template>
+                </ng-template>
+                <span class="gallery-count" *ngIf="isLeafParent == 'true'">· {{imageGroups.length}} {{imageGroups.length === 1 ? 'image' : 'images'}}</span>
+                <button *ngIf="!searchActive && parentDescripion" class="gallery-icon category-help" type="button"
+                        aria-label="Category description" title="Category description"
+                        (click)="categoryHelp.showModal()">?</button>
+            </div>
         </div>
-        <div id="upper-ten-central-box">
-          {{WelcomeMessage}}
-            <input type='button' value='Logout'  (click)='cmsLogout()'>
+        <div class="gallery-stats" [innerHTML]="StatsSummary"></div>
+        <div class="gallery-account">
+            <span class="gallery-user">{{displayUserName}}</span>
+            <button class="gallery-icon gallery-logout" type="button" aria-label="Logout" title="Logout" (click)="cmsLogout()">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 16l4-4-4-4m4 4H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                </svg>
+            </button>
         </div>
-        <div  id="upper-ten-right-box" [innerHTML]="StatsSummary"> </div>
     </div>
+    <dialog #categoryHelp class="artwork-help-dialog" aria-labelledby="category-help-title"
+            (click)="$event.target === categoryHelp && categoryHelp.close()">
+        <div class="artwork-help-content">
+            <button class="artwork-help-close" type="button" aria-label="Close category description" (click)="categoryHelp.close()">&times;</button>
+            <h2 id="category-help-title">{{currentCategoryLabel}}</h2>
+            <p>{{parentDescripion}}</p>
+            <button class="artwork-search-submit" type="button" (click)="categoryHelp.close()">Close</button>
+        </div>
+    </dialog>
     <div class="artwork-search-row">
         <form class="artwork-search" (ngSubmit)="runArtworkSearch()">
           <label class="artwork-search-label" for="artwork-search-input">Explore the artwork collection</label>
           <div class="artwork-search-controls">
             <div class="artwork-search-field">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
-              <input id="artwork-search-input" name="artworkSearch" [(ngModel)]="searchQuery" placeholder="Search drawings..." />
+              <input id="artwork-search-input" name="artworkSearch" [(ngModel)]="searchQuery" placeholder="Explore the artwork collection…" />
             </div>
             <button class="artwork-search-submit" type="submit" [disabled]="searchQuery.trim().length < 2">Search</button>
             <button class="artwork-search-help" type="button" aria-label="Search help" title="Search help" (click)="searchHelp.showModal()">?</button>

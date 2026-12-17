@@ -1,0 +1,1 @@
+Extract into cms-main (overwrite the three src files). Review git diff, run npm start. Test menu, search, clear, help, slideshow and narrow viewport. No TypeScript changes. Browser rendering not tested; root-frame host ancestry not supplied. CSS :has requires a modern browser.
